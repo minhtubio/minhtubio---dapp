@@ -1,0 +1,77 @@
+[
+  {
+    "batchId": "MTB-SC-202601",
+    "productName": "Tinh dầu sả chanh nguyên chất",
+    "category": "Dòng nguyên chất & Treo xe",
+    "scent": "Sả chanh",
+    "volume": "10ml / 30ml / 50ml",
+    "mfgDate": "2026-01-15",
+    "expDate": "2028-01-15",
+    "status": "valid",
+    "codes": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005"
+    ],
+    "facility": "Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi",
+    "internalTest": {
+      "unit": "Cơ sở SX và ứng dụng CNSH Minh Tú",
+      "method": "Kiểm nghiệm nội bộ cơ sở (GC/MS) — đối chiếu vân sắc ký & cảm quan",
+      "testDate": "2026-01-16",
+      "result": "Đạt chuẩn nội bộ",
+      "notes": "Hàm lượng hợp chất đặc trưng ổn định theo hồ sơ lưu nội bộ."
+    },
+    "notes": "Chưng cất lôi cuốn hơi nước từ sả chanh sạch vùng Nghĩa Lộ, Quảng Ngãi. Không chất bảo quản."
+  },
+  {
+    "batchId": "MTB-TX-202602",
+    "productName": "Tinh dầu treo xe",
+    "category": "Dòng nguyên chất & Treo xe",
+    "scent": "Quế",
+    "volume": "8ml (lọ lục giác nắp gỗ)",
+    "mfgDate": "2026-02-10",
+    "expDate": "2028-02-10",
+    "status": "valid",
+    "codes": [
+      "TX01",
+      "TX08",
+      "TX09",
+      "TX10"
+    ],
+    "facility": "Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi",
+    "internalTest": {
+      "unit": "Cơ sở SX và ứng dụng CNSH Minh Tú",
+      "method": "Kiểm nghiệm nội bộ cơ sở (GC/MS) — đối chiếu mùi hương & độ đồng nhất",
+      "testDate": "2026-02-11",
+      "result": "Đạt chuẩn nội bộ",
+      "notes": "Lọ thủy tinh lục giác nắp gỗ tự nhiên khuếch tán êm dịu."
+    },
+    "notes": "Lọ thủy tinh lục giác nắp gỗ sồi tự nhiên khuếch tán êm dịu."
+  },
+  {
+    "batchId": "MTB-LS-202603",
+    "productName": "Nước lau sàn nhà tinh dầu",
+    "category": "Dòng chế biến sau tinh dầu",
+    "scent": "Sả chanh thảo mộc",
+    "volume": "1000ml",
+    "mfgDate": "2026-03-01",
+    "expDate": "2027-09-01",
+    "status": "valid",
+    "codes": [
+      "LS01",
+      "LS12",
+      "LS15"
+    ],
+    "facility": "Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi",
+    "internalTest": {
+      "unit": "Cơ sở SX và ứng dụng CNSH Minh Tú",
+      "method": "Thông tin kiểm nghiệm cơ sở — kiểm tra pH, độ trong & hương nền",
+      "testDate": "2026-03-02",
+      "result": "Đạt chuẩn nội bộ",
+      "notes": "Công thức sinh học dịu nhẹ, an toàn cho bề mặt sàn."
+    },
+    "notes": "Công thức sinh học dịu nhẹ, an toàn cho bề mặt sàn gỗ và gạch men."
+  }
+]

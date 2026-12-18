@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TINH DẦU THIÊN NHIÊN MINHTUBIO | Bio Natural Oils</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pi Network Official SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#2d6a4f',
+            'forest-dark': '#1f4c38',
+            'leaf-light': '#e9f5ee',
+            'oil-gold': '#d4a33b',
+            'oil-gold-dark': '#b58727',
+            cream: '#fafaf7',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf7;
+      color: #1f2937;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden transition-all duration-300">
+    <div id="toastContent" class="px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 bg-forest text-white">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastText">Đã sao chép</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo SVG -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-leaf-light flex items-center justify-center shrink-0 border border-forest/15 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 90" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MINHTUBIO">
+            <!-- 3 Mountain Peaks with white zigzag -->
+            <path d="M12 68L36 32L52 54L60 44L78 24L108 68H12Z" fill="#2d6a4f"/>
+            <!-- White Zigzag Line -->
+            <path d="M18 52L30 42L42 54L56 38L70 50L84 36L98 50" stroke="#fafaf7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Golden Oil Drop -->
+            <path d="M98 14C98 14 91 23 91 27.5C91 31.366 94.134 34.5 98 34.5C101.866 34.5 105 31.366 105 27.5C105 23 98 14 98 14Z" fill="#d4a33b"/>
+            <circle cx="95.5" cy="26.5" r="1.4" fill="#fff" fill-opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-forest">MINHTUBIO</div>
+          <div class="text-[11px] sm:text-xs font-medium text-oil-gold-dark tracking-wide">Bio Natural Oils</div>
+        </div>
+      </button>
+
+      <!-- Quick Contact Buttons (Desktop/Tablet) -->
+      <div class="hidden md:flex items-center gap-2">
+        <!-- Pi Wallet Connect Button (Desktop) -->
+        <button id="piConnectBtnDesktop" onclick="handlePiButtonClick()" class="px-3.5 py-2 rounded-xl bg-[#6b3fa0] hover:bg-[#583285] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+          <span class="font-bold text-sm leading-none">π</span>
+          <span id="piConnectLabelDesktop">Kết nối ví Pi</span>
+        </button>
+        <div id="piConnectedDesktop" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f3ecfa] border border-[#6b3fa0]/25 text-[#6b3fa0] text-xs font-bold">
+          <span>π</span>
+          <span id="piUsernameDesktop">@user</span>
+          <button onclick="disconnectPiWallet()" class="ml-1 px-1.5 py-0.5 rounded-lg bg-white hover:bg-red-50 text-red-600 text-[10px] font-semibold border border-red-200 transition-colors" title="Ngắt kết nối ví Pi">Ngắt</button>
+        </div>
+        <a href="tel:0911602345" class="px-3.5 py-2 rounded-xl bg-leaf-light hover:bg-emerald-100 text-forest text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          0911 602 345
+        </a>
+        <a href="https://zalo.me/0911602345" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-forest hover:bg-forest-dark text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+          Zalo đặt hàng
+        </a>
+      </div>
+
+      <!-- Mobile Quick Actions -->
+      <div class="flex md:hidden items-center gap-1.5">
+        <button id="piConnectBtnMobile" onclick="handlePiButtonClick()" class="px-2.5 py-2 rounded-xl bg-[#6b3fa0] text-white text-xs font-semibold flex items-center gap-1" aria-label="Kết nối ví Pi">
+          <span class="font-bold leading-none">π</span>
+          <span id="piConnectLabelMobile">Ví Pi</span>
+        </button>
+        <div id="piConnectedMobile" class="hidden items-center gap-1 px-2 py-1.5 rounded-xl bg-[#f3ecfa] border border-[#6b3fa0]/25 text-[#6b3fa0] text-[11px] font-bold">
+          <span id="piUsernameMobile" class="max-w-[78px] truncate">@user</span>
+          <button onclick="disconnectPiWallet()" class="text-red-600 font-bold pl-0.5" aria-label="Ngắt kết nối ví Pi">✕</button>
+        </div>
+        <a href="tel:0911602345" class="p-2.5 rounded-xl bg-leaf-light text-forest" aria-label="Gọi nhanh 0911602345">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </a>
+        <a href="https://zalo.me/0911602345" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-forest text-white text-xs font-semibold">
+          Zalo
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 Main Navigation Tabs -->
+    <nav class="border-t border-emerald-900/5 bg-white">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab flex-1 min-w-fit px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Trang chủ & SP
+        </button>
+        <button data-tab="verify" onclick="switchTab('verify')" class="nav-tab flex-1 min-w-fit px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Xác thực lô (QR)
+        </button>
+        <button data-tab="safety" onclick="switchTab('safety')" class="nav-tab flex-1 min-w-fit px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          An toàn & HDSD
+        </button>
+        <button data-tab="admin" onclick="switchTab('admin')" class="nav-tab flex-1 min-w-fit px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Quản trị lô
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: HOME & PRODUCTS ==================== -->
+    <section id="tab-home" class="tab-panel animate-fade-in">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest via-[#245941] to-[#19402f] text-white p-6 sm:p-10 mb-8 shadow-lg">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-oil-gold/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-emerald-50 text-xs font-medium mb-4 border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-oil-gold animate-pulse"></span>
+            Cơ sở SX &amp; ứng dụng CNSH Minh Tú · Quảng Ngãi
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+            TINH DẦU THIÊN NHIÊN <span class="text-[#f3cf7a]">MINHTUBIO</span>
+          </h1>
+          <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed mb-6">
+            Chưng cất từ nguồn thảo mộc sạch vùng đất Quảng Ngãi, ứng dụng công nghệ sinh học giúp minh bạch nguồn gốc từng lô sản xuất. <strong>Không bắt buộc kết nối ví Web3</strong> khi xem hay tra cứu mã QR.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button onclick="switchTab('verify')" class="px-5 py-3.5 rounded-2xl bg-oil-gold hover:bg-oil-gold-dark text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+              Tra cứu mã lô / Xác thực chai
+            </button>
+            <a href="https://zalo.me/0911602345" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              Đặt hàng qua Zalo (0911602345)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-900/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center shrink-0">🌿</div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">100% Thiên nhiên</div>
+            <div class="text-[11px] text-gray-500">Không hương liệu tổng hợp</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-900/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center shrink-0">🔍</div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">Truy xuất QR lô</div>
+            <div class="text-[11px] text-gray-500">Minh bạch từng chai</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-900/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center shrink-0">🧪</div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">Chuẩn CNSH</div>
+            <div class="text-[11px] text-gray-500">Phiếu kiểm định GC/MS</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-emerald-900/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center shrink-0">💬</div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">Đặt hàng nhanh</div>
+            <div class="text-[11px] text-gray-500">Hỗ trợ Zalo trực tiếp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+            Tất cả (10)
+          </button>
+          <button onclick="setCategory('pure')" data-cat="pure" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+            Nguyên chất &amp; Treo xe (6)
+          </button>
+          <button onclick="setCategory('processed')" data-cat="processed" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+            Chế biến sau tinh dầu (4)
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="searchInput" type="text" oninput="renderProducts()" placeholder="Tìm tên sản phẩm, mùi hương..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition-all">
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="emptySearch" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-gray-300 mt-4">
+        <p class="text-gray-500 text-sm">Không tìm thấy sản phẩm phù hợp với từ khóa của bạn.</p>
+        <button onclick="document.getElementById('searchInput').value=''; setCategory('all');" class="mt-3 px-4 py-2 rounded-xl bg-leaf-light text-forest text-xs font-semibold">Xem lại tất cả sản phẩm</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VERIFY BATCH (DApp Lite) ==================== -->
+    <section id="tab-verify" class="tab-panel hidden animate-fade-in">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-leaf-light text-forest text-xs font-semibold mb-2">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            DApp Lite · Không cần kết nối ví Web3
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest">Xác Thực &amp; Truy Xuất Lô</h2>
+          <p class="text-sm text-gray-600 mt-1">Nhập mã lô và mã chai in trên tem nhãn, hoặc quét mã QR dán trực tiếp trên chai.</p>
+        </div>
+
+        <!-- Data Source Notice -->
+        <div id="dataSourceBadge" class="mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
+          <span id="dataSourceText">Đang tải dữ liệu lô hàng...</span>
+          <button onclick="loadBatchesData()" class="underline font-semibold shrink-0">Tải lại</button>
+        </div>
+
+        <!-- Search Form -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-900/10 mb-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="verifyBatchInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Mã lô (Batch ID)</label>
+              <input id="verifyBatchInput" type="text" placeholder="VD: MTB-SC-202601" class="w-full px-4 py-3 rounded-2xl bg-cream border border-gray-200 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest">
+            </div>
+            <div>
+              <label for="verifyCodeInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Mã chai (tùy chọn)</label>
+              <input id="verifyCodeInput" type="text" placeholder="VD: C001" class="w-full px-4 py-3 rounded-2xl bg-cream border border-gray-200 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest">
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button onclick="verifyBatch()" class="flex-1 px-5 py-3.5 rounded-2xl bg-forest hover:bg-forest-dark text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              Xác thực ngay
+            </button>
+            <button onclick="fillSampleVerify('MTB-SC-202601', 'C001')" class="px-4 py-3 rounded-2xl bg-leaf-light hover:bg-emerald-100 text-forest text-xs font-semibold transition-colors">
+              Điền mã mẫu hợp lệ
+            </button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5 items-center text-[11px] text-gray-500">
+            <span>Thử nhanh:</span>
+            <button onclick="fillSampleVerify('MTB-SC-202601', 'C001')" class="px-2 py-0.5 rounded-lg bg-gray-100 hover:bg-leaf-light hover:text-forest font-mono">MTB-SC-202601 / C001</button>
+            <button onclick="fillSampleVerify('MTB-TX-202602', 'TX08')" class="px-2 py-0.5 rounded-lg bg-gray-100 hover:bg-leaf-light hover:text-forest font-mono">MTB-TX-202602 / TX08</button>
+            <button onclick="fillSampleVerify('MTB-LS-202603', 'LS12')" class="px-2 py-0.5 rounded-lg bg-gray-100 hover:bg-leaf-light hover:text-forest font-mono">MTB-LS-202603 / LS12</button>
+          </div>
+        </div>
+
+        <!-- Verification Result Box -->
+        <div id="verifyResult" class="hidden">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SAFETY & GUIDE ==================== -->
+    <section id="tab-safety" class="tab-panel hidden animate-fade-in">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-forest">An Toàn &amp; Hướng Dẫn Sử Dụng</h2>
+          <p class="text-sm text-gray-600 mt-1">Sử dụng tinh dầu thiên nhiên đúng cách để phát huy hương thơm thư giãn và đảm bảo an toàn.</p>
+        </div>
+
+        <!-- Dilution Table -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-sm mb-6">
+          <h3 class="text-base sm:text-lg font-bold text-forest mb-1 flex items-center gap-2">
+            <span>💧</span> Tỷ lệ pha loãng tham khảo với dầu nền
+          </h3>
+          <p class="text-xs text-gray-500 mb-4">Không thoa trực tiếp tinh dầu nguyên chất lên da diện rộng. Pha loãng với dầu dừa, jojoba, hạnh nhân hoặc dầu ô liu.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-leaf-light text-forest">
+                  <th class="py-3 px-4 rounded-l-xl font-bold">Mục đích / Đối tượng</th>
+                  <th class="py-3 px-4 font-bold">Tỷ lệ pha</th>
+                  <th class="py-3 px-4 rounded-r-xl font-bold">Số giọt / 10ml dầu nền</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr>
+                  <td class="py-3 px-4 font-medium text-gray-800">Da nhạy cảm, trẻ nhỏ (trên 2 tuổi)</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-forest font-semibold">0.5% – 1%</span></td>
+                  <td class="py-3 px-4 text-gray-600">1 – 2 giọt</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-gray-800">Chăm sóc toàn thân hàng ngày (người lớn)</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-forest font-semibold">2%</span></td>
+                  <td class="py-3 px-4 text-gray-600">4 – 6 giọt</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-gray-800">Dùng cục bộ, massage thư giãn thời gian ngắn</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">3% – 5%</span></td>
+                  <td class="py-3 px-4 text-gray-600">6 – 10 giọt</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Warning Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-3xl p-5 border border-emerald-900/10 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center text-xl mb-3">🧴</div>
+            <h4 class="font-bold text-sm text-gray-900 mb-1.5">Da nhạy cảm</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">Luôn thử trước một lượng nhỏ tinh dầu đã pha loãng lên vùng da mặt trong cổ tay và theo dõi trong 24 giờ trước khi dùng rộng.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 border border-emerald-900/10 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center text-xl mb-3">👶</div>
+            <h4 class="font-bold text-sm text-gray-900 mb-1.5">Trẻ nhỏ</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">Tránh dùng tinh dầu bạc hà hoặc quế nồng độ cao gần mặt trẻ nhỏ. Giữ lọ tinh dầu tránh xa tầm tay trẻ em.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 border border-emerald-900/10 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-leaf-light text-forest flex items-center justify-center text-xl mb-3">🤰</div>
+            <h4 class="font-bold text-sm text-gray-900 mb-1.5">Phụ nữ mang thai &amp; cho con bú</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">Nên tham khảo ý kiến bác sĩ hoặc chuyên gia y tế trước khi sử dụng tinh dầu, đặc biệt trong 3 tháng đầu thai kỳ.</p>
+          </div>
+        </div>
+
+        <!-- Photosensitivity Alert -->
+        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5 mb-6 flex flex-col sm:flex-row gap-4 items-start">
+          <div class="w-11 h-11 rounded-2xl bg-oil-gold/20 text-amber-800 flex items-center justify-center text-2xl shrink-0">☀️</div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-amber-900 mb-1">Cảnh báo nhạy cảm ánh sáng (Nhóm cam, chanh, bưởi)</h4>
+            <p class="text-xs sm:text-sm text-amber-800/90 leading-relaxed">
+              Các tinh dầu có nguồn gốc họ cam quýt (như <strong>tinh dầu bưởi, sả chanh</strong>) có thể làm da nhạy cảm hơn với tia UV. <strong>Tránh tiếp xúc ánh nắng trực tiếp ít nhất 12 giờ</strong> sau khi thoa sản phẩm có chứa nhóm tinh dầu này lên da.
+            </p>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="bg-gray-100 border border-gray-200 rounded-3xl p-5 text-center sm:text-left flex flex-col sm:flex-row items-center gap-3">
+          <div class="text-2xl shrink-0">ℹ️</div>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+            <strong>Tuyên bố miễn trừ:</strong> Sản phẩm tinh dầu thiên nhiên MINHTUBIO phục vụ chăm sóc không gian sống, khử mùi và thư giãn. <strong>Sản phẩm không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</strong> Không uống trực tiếp, không để dính vào mắt hoặc vết thương hở.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMIN BATCH MANAGER ==================== -->
+    <section id="tab-admin" class="tab-panel hidden animate-fade-in">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-leaf-light text-forest text-xs font-semibold mb-2">Dành cho chủ shop</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-forest">Quản Trị Lô Hàng (batches.json)</h2>
+            <p class="text-sm text-gray-600 mt-1">Tạo, chỉnh sửa thông tin lô sản phẩm và xuất file <code class="px-1.5 py-0.5 rounded bg-gray-200 font-mono text-xs">batches.json</code> để tải lên Netlify.</p>
+          </div>
+          <button onclick="resetAdminForm()" class="px-4 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-xs font-semibold text-gray-700 self-start sm:self-auto">
+            + Tạo lô mới
+          </button>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-sm mb-6">
+          <h3 id="adminFormTitle" class="text-base font-bold text-forest mb-4">Thêm mới / Chỉnh sửa lô hàng</h3>
+          <form id="adminForm" onsubmit="handleAdminSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Batch ID *</label>
+              <input id="fBatchId" required type="text" placeholder="MTB-SC-202604" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Tên sản phẩm *</label>
+              <input id="fProductName" required type="text" placeholder="Tinh dầu sả chanh nguyên chất" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Mùi hương</label>
+              <input id="fScent" type="text" placeholder="Sả chanh" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Dung tích</label>
+              <input id="fVolume" type="text" placeholder="10ml / 30ml / 50ml" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Ngày sản xuất *</label>
+              <input id="fMfgDate" required type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Hạn sử dụng *</label>
+              <input id="fExpDate" required type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Trạng thái</label>
+              <select id="fStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+                <option value="valid">Hợp lệ (Đã xác thực)</option>
+                <option value="review">Cần kiểm tra</option>
+                <option value="recalled">Thu hồi</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Danh sách mã chai hợp lệ (cách nhau dấu phẩy)</label>
+              <input id="fCodes" type="text" placeholder="C001, C002, C003" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Ngày kiểm nghiệm nội bộ cơ sở</label>
+              <input id="fTestDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Kết quả đạt chuẩn nội bộ</label>
+              <input id="fTestResult" type="text" placeholder="Đạt chuẩn nội bộ GC/MS" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Chỉ tiêu / Ghi chú kiểm nghiệm cơ sở</label>
+              <input id="fTestCriteria" type="text" placeholder="Đối chiếu cảm quan, tỷ trọng, vân sắc ký nội bộ" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Ghi chú / Thành phần &amp; nguồn gốc</label>
+              <input id="fNotes" type="text" placeholder="Chưng cất lôi cuốn hơi nước từ sả chanh sạch Quảng Ngãi." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex gap-2.5 pt-1">
+              <button type="submit" class="px-5 py-3 rounded-2xl bg-forest hover:bg-forest-dark text-white text-sm font-bold transition-colors">
+                Thêm / Cập nhật vào danh sách
+              </button>
+              <button type="button" onclick="resetAdminForm()" class="px-4 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition-colors">
+                Hủy / Xóa form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Batch List Table -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-sm mb-6">
+          <h3 class="text-base font-bold text-forest mb-4">Danh sách lô hiện có (<span id="batchCount">0</span>)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-leaf-light text-forest">
+                  <th class="py-2.5 px-3 rounded-l-xl">Batch ID</th>
+                  <th class="py-2.5 px-3">Sản phẩm</th>
+                  <th class="py-2.5 px-3">HSD</th>
+                  <th class="py-2.5 px-3">Trạng thái</th>
+                  <th class="py-2.5 px-3 rounded-r-xl text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminBatchTable" class="divide-y divide-gray-100">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Export JSON -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-sm mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-forest">Xuất file <code class="font-mono text-sm">batches.json</code></h3>
+              <p class="text-xs text-gray-500">Sao chép hoặc tải file này về máy rồi tải lên Netlify.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="copyJsonOutput()" class="px-4 py-2 rounded-xl bg-leaf-light hover:bg-emerald-100 text-forest text-xs font-bold transition-colors">
+                Copy JSON
+              </button>
+              <button onclick="downloadBatchesJson()" class="px-4 py-2 rounded-xl bg-forest hover:bg-forest-dark text-white text-xs font-bold transition-colors">
+                Tải file batches.json
+              </button>
+            </div>
+          </div>
+          <pre id="jsonOutput" class="bg-gray-900 text-emerald-300 p-4 rounded-2xl text-xs overflow-x-auto max-h-72 font-mono"></pre>
+        </div>
+
+        <!-- 3-Step Netlify Guide -->
+        <div class="bg-leaf-light rounded-3xl p-5 sm:p-6 border border-forest/15">
+          <h3 class="text-base font-bold text-forest mb-3">Hướng dẫn 3 bước cập nhật lên Netlify (không cần biết lập trình)</h3>
+          <ol class="space-y-2.5 text-xs sm:text-sm text-gray-700 list-decimal list-inside">
+            <li><strong>Bước 1:</strong> Thêm/sửa thông tin lô ở biểu mẫu trên, sau đó bấm nút <strong>"Tải file batches.json"</strong> về máy tính.</li>
+            <li><strong>Bước 2:</strong> Đặt file <code class="px-1.5 py-0.5 rounded bg-white font-mono text-xs">batches.json</code> vừa tải vào <strong>cùng thư mục</strong> với file <code class="px-1.5 py-0.5 rounded bg-white font-mono text-xs">index.html</code> của website.</li>
+            <li><strong>Bước 3:</strong> Mở trang quản trị Netlify → chọn website → vào mục <strong>Deploys</strong> và kéo thả thư mục đó lên. Sau vài giây, mọi mã QR sẽ tự động cập nhật dữ liệu mới!</li>
+          </ol>
+          <div class="mt-4 p-3.5 rounded-2xl bg-[#f3ecfa] border border-[#6b3fa0]/20 text-xs text-gray-700 leading-relaxed">
+            <strong class="text-[#6b3fa0]">Lưu ý cấu hình ví Pi Network (Mainnet):</strong> Trong file <code class="px-1 py-0.5 rounded bg-white font-mono">index.html</code>, phần khởi tạo đang đặt <code class="px-1 py-0.5 rounded bg-white font-mono">Pi.init({ version: "2.0", sandbox: true })</code> để thử nghiệm. Khi bạn đã đăng ký ứng dụng chính thức trên <strong>Pi Developer Portal (develop.pi)</strong>, hãy đổi <code class="px-1 py-0.5 rounded bg-white font-mono">sandbox: true</code> thành <code class="px-1 py-0.5 rounded bg-white font-mono">sandbox: false</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-emerald-50 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="text-lg font-extrabold tracking-tight text-white mb-1">TINH DẦU THIÊN NHIÊN MINHTUBIO</div>
+        <div class="text-xs text-[#f3cf7a] font-medium mb-3">Bio Natural Oils</div>
+        <p class="text-xs text-emerald-100/80 leading-relaxed">
+          Ứng dụng công nghệ sinh học trong sản xuất tinh dầu thiên nhiên nguyên chất, minh bạch nguồn gốc lô sản xuất bằng mã QR.
+        </p>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-2">Thông tin cơ sở &amp; Liên hệ</div>
+        <ul class="space-y-1.5 text-xs text-emerald-100/90">
+          <li><strong>Cơ sở:</strong> Cơ sở SX và ứng dụng CNSH Minh Tú</li>
+          <li><strong>Địa chỉ:</strong> Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi</li>
+          <li><strong>Zalo / Điện thoại:</strong> <a href="tel:0911602345" class="underline font-semibold text-[#f3cf7a]">0911 602 345</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col justify-between">
+        <div>
+          <div class="font-bold text-white mb-2">Kết nối nhanh</div>
+          <div class="flex gap-2">
+            <a href="tel:0911602345" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">Gọi ngay</a>
+            <a href="https://zalo.me/0911602345" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-oil-gold hover:bg-oil-gold-dark text-white text-xs font-bold transition-colors">Mở Zalo</a>
+          </div>
+        </div>
+        <div class="text-[11px] text-emerald-200/70 mt-4">© 2026 TINH DẦU THIÊN NHIÊN MINHTUBIO.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productDetailModal" class="fixed inset-0 z-[80] hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+      <div id="detailModalHeader" class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-leaf-light/60">
+        <div class="flex items-center gap-2.5">
+          <span id="detailEmoji" class="text-2xl"></span>
+          <div>
+            <span id="detailCategory" class="text-[11px] font-bold text-forest uppercase tracking-wide"></span>
+            <h3 id="detailTitle" class="text-base font-extrabold text-gray-900 leading-tight"></h3>
+          </div>
+        </div>
+        <button onclick="closeProductDetail()" class="p-2 rounded-xl hover:bg-white text-gray-500" aria-label="Đóng chi tiết sản phẩm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <p id="detailDesc" class="text-sm text-gray-600 leading-relaxed"></p>
+        <div id="detailScentWrap" class="hidden">
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Chọn mùi hương:</label>
+          <select id="detailScent" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm font-medium focus:outline-none focus:border-forest"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Chọn dung tích:</label>
+          <select id="detailVol" onchange="updateDetailPrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-gray-200 text-sm font-medium focus:outline-none focus:border-forest"></select>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-leaf-light/60 border border-forest/10 text-xs text-gray-700 leading-relaxed">
+          <strong>Hướng dẫn nhanh:</strong> Bấm <strong>"Đặt mua qua Zalo"</strong> để sao chép tự động tên sản phẩm, mùi hương &amp; dung tích bạn chọn và mở cuộc trò chuyện Zalo với <strong>MINHTUBIO (0911 602 345)</strong>.
+        </div>
+        <!-- Pi Wallet Status inside Product Detail Modal -->
+        <div id="detailPiStatusBox" class="p-3.5 rounded-2xl bg-[#f3ecfa]/70 border border-[#6b3fa0]/20 text-xs text-gray-700 space-y-2">
+          <div id="detailPiStatusText" class="flex items-center justify-between gap-2">
+            <span class="text-[#6b3fa0] font-semibold">π Ví Pi chưa kết nối (Tùy chọn)</span>
+            <button type="button" onclick="handlePiButtonClick()" class="px-2.5 py-1 rounded-lg bg-[#6b3fa0] text-white text-[11px] font-semibold hover:bg-[#583285] transition-colors">Kết nối ví Pi</button>
+          </div>
+          <button type="button" onclick="askPiPaymentViaZalo()" class="w-full py-2 px-3 rounded-xl bg-white border border-[#6b3fa0]/30 hover:bg-[#f3ecfa] text-[#6b3fa0] text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+            <span>π</span> Hỏi thanh toán bằng Pi qua Zalo
+          </button>
+        </div>
+      </div>
+      <div class="p-5 border-t border-gray-100 bg-gray-50/80 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-gray-400">Giá tham khảo</div>
+          <div id="detailPrice" class="text-lg font-extrabold text-forest">0đ</div>
+        </div>
+        <button id="detailZaloBtn" onclick="orderViaZaloFromModal()" class="flex-1 py-3 px-4 rounded-2xl bg-forest hover:bg-forest-dark text-white text-sm font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+          Đặt mua qua Zalo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pi Browser Guide / Demo Modal -->
+  <div id="piGuideModal" class="fixed inset-0 z-[90] hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-[#f3ecfa]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#6b3fa0] text-white font-bold text-lg flex items-center justify-center">π</div>
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900 leading-tight">Kết nối ví Pi Network</h3>
+            <div class="text-[11px] text-[#6b3fa0] font-medium">Tùy chọn · Không bắt buộc khi xem web</div>
+          </div>
+        </div>
+        <button onclick="closePiGuideModal()" class="p-2 rounded-xl hover:bg-white text-gray-500" aria-label="Đóng hướng dẫn ví Pi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-sm text-gray-600 leading-relaxed">
+        <p id="piGuideMessage">
+          Tính năng kết nối ví Pi hoạt động tốt nhất khi bạn mở đường dẫn website này trực tiếp bên trong ứng dụng <strong>Pi Browser</strong>.
+        </p>
+        <div class="p-3 rounded-2xl bg-cream border border-gray-200 text-xs text-gray-600">
+          Bạn vẫn có thể xem sản phẩm, quét mã QR xác thực lô và đặt hàng qua Zalo hoàn toàn bình thường mà không cần kết nối ví.
+        </div>
+        <div class="pt-2 flex flex-col gap-2">
+          <button onclick="activatePiDemoMode()" class="w-full py-3 px-4 rounded-2xl bg-[#6b3fa0] hover:bg-[#583285] text-white text-sm font-bold shadow-sm transition-colors">
+            Dùng thử chế độ mô phỏng (Demo)
+          </button>
+          <button onclick="closePiGuideModal()" class="w-full py-2.5 px-4 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold transition-colors">
+            Để sau
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: 10 PRODUCTS ====================
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Tinh dầu sả chanh nguyên chất',
+        category: 'pure',
+        categoryLabel: 'Nguyên chất',
+        emoji: '🍋',
+        colorBg: 'bg-emerald-50',
+        desc: 'Hương thơm tươi mát, giúp thanh lọc không khí, khử mùi và xua đuổi muỗi tự nhiên.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 85000 },
+          { label: '30ml', price: 195000 },
+          { label: '50ml', price: 295000 }
+        ]
+      },
+      {
+        id: 'p2',
+        name: 'Tinh dầu quế nguyên chất',
+        category: 'pure',
+        categoryLabel: 'Nguyên chất',
+        emoji: '🪵',
+        colorBg: 'bg-amber-50',
+        desc: 'Hương ấm nồng đặc trưng, thích hợp khử mùi nhà bếp, làm ấm không gian ngày lạnh.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 95000 },
+          { label: '30ml', price: 220000 },
+          { label: '50ml', price: 330000 }
+        ]
+      },
+      {
+        id: 'p3',
+        name: 'Tinh dầu bạc hà nguyên chất',
+        category: 'pure',
+        categoryLabel: 'Nguyên chất',
+        emoji: '🌿',
+        colorBg: 'bg-teal-50',
+        desc: 'Hương the mát sảng khoái, hỗ trợ tỉnh táo tinh thần khi làm việc và học tập.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 90000 },
+          { label: '30ml', price: 210000 },
+          { label: '50ml', price: 315000 }
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'Tinh dầu xá xị nguyên chất',
+        category: 'pure',
+        categoryLabel: 'Nguyên chất',
+        emoji: '🌳',
+        colorBg: 'bg-orange-50',
+        desc: 'Hương gỗ ngọt dịu, mang lại cảm giác thư thái và sang trọng cho phòng khách.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 110000 },
+          { label: '30ml', price: 255000 },
+          { label: '50ml', price: 385000 }
+        ]
+      },
+      {
+        id: 'p5',
+        name: 'Tinh dầu bưởi nguyên chất',
+        category: 'pure',
+        categoryLabel: 'Nguyên chất',
+        emoji: '🍊',
+        colorBg: 'bg-lime-50',
+        desc: 'Chiết xuất từ vỏ bưởi tươi, hương dịu nhẹ, giúp thư giãn và tạo không gian trong lành.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 95000 },
+          { label: '30ml', price: 220000 },
+          { label: '50ml', price: 330000 }
+        ]
+      },
+      {
+        id: 'p6',
+        name: 'Tinh dầu treo xe',
+        category: 'pure',
+        categoryLabel: 'Treo xe',
+        emoji: '🚗',
+        colorBg: 'bg-yellow-50',
+        desc: 'Lọ lục giác nắp gỗ khuếch tán tự nhiên, treo ô tô, tủ quần áo hoặc phòng nhỏ.',
+        scents: ['Sả chanh', 'Quế', 'Bạc hà', 'Xá xị', 'Bưởi'],
+        volumes: [
+          { label: '8ml (lọ lục giác)', price: 75000 }
+        ]
+      },
+      {
+        id: 'p7',
+        name: 'Tinh dầu thơm phòng / xịt thơm',
+        category: 'processed',
+        categoryLabel: 'Chế biến sau',
+        emoji: '💨',
+        colorBg: 'bg-sky-50',
+        desc: 'Dạng chai xịt tiện lợi, khử mùi nhanh cho phòng ngủ, nhà vệ sinh, rèm cửa, ô tô.',
+        scents: ['Sả chanh', 'Bạc hà', 'Xá xị', 'Quế', 'Bưởi'],
+        volumes: [
+          { label: '150ml', price: 120000 }
+        ]
+      },
+      {
+        id: 'p8',
+        name: 'Nước lau sàn nhà tinh dầu',
+        category: 'processed',
+        categoryLabel: 'Chế biến sau',
+        emoji: '🧹',
+        colorBg: 'bg-emerald-50',
+        desc: 'Làm sạch sàn nhà dịu nhẹ với hương tinh dầu thiên nhiên, giúp xua đuổi côn trùng.',
+        scents: null,
+        volumes: [
+          { label: '1000ml', price: 135000 }
+        ]
+      },
+      {
+        id: 'p9',
+        name: 'Lăn tinh dầu',
+        category: 'processed',
+        categoryLabel: 'Chế biến sau',
+        emoji: '✨',
+        colorBg: 'bg-amber-50',
+        desc: 'Thiết kế bi lăn nhỏ gọn bỏ túi, tiện dùng thư giãn cổ vai gáy hoặc vùng thái dương.',
+        scents: null,
+        volumes: [
+          { label: '10ml', price: 65000 }
+        ]
+      },
+      {
+        id: 'p10',
+        name: 'Xịt khử mùi giày',
+        category: 'processed',
+        categoryLabel: 'Chế biến sau',
+        emoji: '👟',
+        colorBg: 'bg-slate-100',
+        desc: 'Khử mùi hôi giày dép, tất vớ nhanh chóng, mang lại cảm giác khô thoáng dễ chịu.',
+        scents: null,
+        volumes: [
+          { label: '100ml', price: 85000 }
+        ]
+      }
+    ];
+
+    // ==================== DEFAULT FALLBACK BATCHES ====================
+    const DEFAULT_BATCHES = [
+      {
+        batchId: 'MTB-SC-202601',
+        productName: 'Tinh dầu sả chanh nguyên chất',
+        category: 'Dòng nguyên chất & Treo xe',
+        scent: 'Sả chanh',
+        volume: '10ml / 30ml / 50ml',
+        mfgDate: '2026-01-15',
+        expDate: '2028-01-15',
+        status: 'valid',
+        codes: ['C001', 'C002', 'C003', 'C004', 'C005'],
+        facility: 'Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi',
+        internalTest: {
+          unit: 'Cơ sở SX và ứng dụng CNSH Minh Tú',
+          method: 'Kiểm nghiệm nội bộ cơ sở (GC/MS) — đối chiếu vân sắc ký & cảm quan',
+          testDate: '2026-01-16',
+          result: 'Đạt chuẩn nội bộ',
+          notes: 'Hàm lượng hợp chất đặc trưng ổn định theo hồ sơ lưu nội bộ.'
+        },
+        notes: 'Chưng cất lôi cuốn hơi nước từ sả chanh sạch vùng Nghĩa Lộ, Quảng Ngãi. Không chất bảo quản.'
+      },
+      {
+        batchId: 'MTB-TX-202602',
+        productName: 'Tinh dầu treo xe',
+        category: 'Dòng nguyên chất & Treo xe',
+        scent: 'Quế',
+        volume: '8ml (lọ lục giác nắp gỗ)',
+        mfgDate: '2026-02-10',
+        expDate: '2028-02-10',
+        status: 'valid',
+        codes: ['TX01', 'TX08', 'TX09', 'TX10'],
+        facility: 'Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi',
+        internalTest: {
+          unit: 'Cơ sở SX và ứng dụng CNSH Minh Tú',
+          method: 'Kiểm nghiệm nội bộ cơ sở (GC/MS) — đối chiếu mùi hương & độ đồng nhất',
+          testDate: '2026-02-11',
+          result: 'Đạt chuẩn nội bộ',
+          notes: 'Lọ thủy tinh lục giác nắp gỗ tự nhiên khuếch tán êm dịu.'
+        },
+        notes: 'Lọ thủy tinh lục giác nắp gỗ sồi tự nhiên khuếch tán êm dịu.'
+      },
+      {
+        batchId: 'MTB-LS-202603',
+        productName: 'Nước lau sàn nhà tinh dầu',
+        category: 'Dòng chế biến sau tinh dầu',
+        scent: 'Sả chanh thảo mộc',
+        volume: '1000ml',
+        mfgDate: '2026-03-01',
+        expDate: '2027-09-01',
+        status: 'valid',
+        codes: ['LS01', 'LS12', 'LS15'],
+        facility: 'Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi',
+        internalTest: {
+          unit: 'Cơ sở SX và ứng dụng CNSH Minh Tú',
+          method: 'Thông tin kiểm nghiệm cơ sở — kiểm tra pH, độ trong & hương nền',
+          testDate: '2026-03-02',
+          result: 'Đạt chuẩn nội bộ',
+          notes: 'Công thức sinh học dịu nhẹ, an toàn cho bề mặt sàn.'
+        },
+        notes: 'Công thức sinh học dịu nhẹ, an toàn cho bề mặt sàn gỗ và gạch men.'
+      }
+    ];
+
+    // ==================== APP STATE ====================
+    let batchesData = [];
+    let dataSource = 'fallback';
+    let currentCategory = 'all';
+    let currentModalProduct = null;
+    let piSession = null;
+
+    // ==================== TOAST & NAVIGATION ====================
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const content = document.getElementById('toastContent');
+      const text = document.getElementById('toastText');
+      if (!toast || !content || !text) return;
+
+      text.textContent = message;
+      content.className = `px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 ${
+        isError ? 'bg-red-600 text-white' : 'bg-forest text-white'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ['home', 'verify', 'safety', 'admin'];
+      const target = validTabs.includes(tabName) ? tabName : 'home';
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.dataset.tab === target;
+        btn.classList.toggle('border-forest', isActive);
+        btn.classList.toggle('text-forest', isActive);
+        btn.classList.toggle('bg-leaf-light/40', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-gray-500', !isActive);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatVnd(amount) {
+      return new Intl.NumberFormat('vi-VN').format(amount || 0) + 'đ';
+    }
+
+    function copyTextFallback(text, successMsg = 'Đã sao chép') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Không thể sao chép tự động', true);
+      }
+    }
+
+    // ==================== CATALOG & ZALO ORDER ====================
+    function setCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const active = btn.dataset.cat === category;
+        btn.className = `cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+          active
+            ? 'bg-forest text-white shadow-sm'
+            : 'bg-white text-gray-700 border border-emerald-900/15 hover:bg-leaf-light'
+        }`;
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptySearch');
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      if (!grid || !empty) return;
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const scentText = Array.isArray(p.scents) ? p.scents.join(' ').toLowerCase() : '';
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          scentText.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      empty.classList.toggle('hidden', filtered.length > 0);
+      grid.innerHTML = filtered
+        .map((p) => {
+          const baseVol = p.volumes[0];
+          const scentHint = p.scents ? `Mùi: ${p.scents.join(', ')}` : `Dung tích: ${p.volumes.map((v) => v.label).join(' / ')}`;
+          return `
+            <article class="bg-white rounded-3xl border border-emerald-900/10 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+              <div class="${p.colorBg} p-5 flex items-center justify-between border-b border-emerald-900/5">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl">${p.emoji}</div>
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/90 text-forest text-[11px] font-bold">${p.categoryLabel}</span>
+                    <div class="text-xs font-extrabold text-forest mt-1">Từ ${formatVnd(baseVol.price)}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="text-base font-extrabold text-gray-900 mb-1.5">${p.name}</h3>
+                <p class="text-xs text-gray-600 leading-relaxed mb-3 flex-1">${p.desc}</p>
+                <div class="text-[11px] text-gray-500 mb-4 bg-cream px-3 py-2 rounded-xl border border-gray-100">${scentHint}</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openProductDetail('${p.id}')" class="py-2.5 px-3 rounded-xl bg-leaf-light hover:bg-emerald-100 text-forest text-xs font-bold transition-colors">
+                    Xem chi tiết
+                  </button>
+                  <button onclick="quickOrderZalo('${p.id}')" class="py-2.5 px-3 rounded-xl bg-forest hover:bg-forest-dark text-white text-xs font-bold transition-colors">
+                    Đặt mua qua Zalo
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openProductDetail(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      currentModalProduct = product;
+
+      document.getElementById('detailEmoji').textContent = product.emoji;
+      document.getElementById('detailCategory').textContent = product.categoryLabel;
+      document.getElementById('detailTitle').textContent = product.name;
+      document.getElementById('detailDesc').textContent = product.desc;
+
+      const scentWrap = document.getElementById('detailScentWrap');
+      const scentSelect = document.getElementById('detailScent');
+      if (product.scents && product.scents.length) {
+        scentWrap.classList.remove('hidden');
+        scentSelect.innerHTML = product.scents.map((s) => `<option value="${s}">${s}</option>`).join('');
+      } else {
+        scentWrap.classList.add('hidden');
+        scentSelect.innerHTML = '';
+      }
+
+      const volSelect = document.getElementById('detailVol');
+      volSelect.innerHTML = product.volumes
+        .map((v, idx) => `<option value="${idx}">${v.label} — ${formatVnd(v.price)}</option>`)
+        .join('');
+
+      updateDetailPrice();
+      updatePiUI();
+
+      const modal = document.getElementById('productDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductDetail() {
+      const modal = document.getElementById('productDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentModalProduct = null;
+    }
+
+    function updateDetailPrice() {
+      if (!currentModalProduct) return;
+      const idx = Number(document.getElementById('detailVol').value || 0);
+      const vol = currentModalProduct.volumes[idx] || currentModalProduct.volumes[0];
+      document.getElementById('detailPrice').textContent = formatVnd(vol.price);
+    }
+
+    function buildOrderMessage(product, scent, vol) {
+      const parts = [`Xin chào MINHTUBIO, tôi muốn đặt mua: ${product.name}`];
+      if (scent) parts.push(`Mùi: ${scent}`);
+      if (vol) parts.push(`Dung tích: ${vol.label} (${formatVnd(vol.price)})`);
+      if (piSession?.username) parts.push(`Ví Pi: @${piSession.username}`);
+      return parts.join(' | ');
+    }
+
+    function quickOrderZalo(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const scent = product.scents ? product.scents[0] : '';
+      const vol = product.volumes[0];
+      const msg = buildOrderMessage(product, scent, vol);
+      copyTextFallback(msg, 'Đã sao chép thông tin đặt hàng, đang mở Zalo...');
+      window.open('https://zalo.me/0911602345', '_blank', 'noopener,noreferrer');
+    }
+
+    function orderViaZaloFromModal() {
+      if (!currentModalProduct) return;
+      const scent = currentModalProduct.scents ? document.getElementById('detailScent').value : '';
+      const idx = Number(document.getElementById('detailVol').value || 0);
+      const vol = currentModalProduct.volumes[idx] || currentModalProduct.volumes[0];
+      const msg = buildOrderMessage(currentModalProduct, scent, vol);
+      copyTextFallback(msg, 'Đã sao chép đơn hàng, đang mở Zalo...');
+      window.open('https://zalo.me/0911602345', '_blank', 'noopener,noreferrer');
+    }
+
+    function askPiPaymentViaZalo() {
+      const productName = currentModalProduct ? currentModalProduct.name : 'sản phẩm MINHTUBIO';
+      const piTag = piSession?.username ? ` (ví Pi @${piSession.username})` : '';
+      const msg = `Xin chào MINHTUBIO, tôi muốn hỏi thanh toán bằng Pi cho ${productName}${piTag}.`;
+      copyTextFallback(msg, 'Đã sao chép tin nhắn hỏi thanh toán Pi...');
+      window.open('https://zalo.me/0911602345', '_blank', 'noopener,noreferrer');
+    }
+
+    // ==================== PI NETWORK WALLET (OPTIONAL) ====================
+    function initPiSdkSafe() {
+      try {
+        if (window.Pi && typeof window.Pi.init === 'function') {
+          window.Pi.init({ version: '2.0', sandbox: true });
+        }
+      } catch (err) {
+        console.warn('Pi SDK init skipped:', err);
+      }
+    }
+
+    function updatePiUI() {
+      const connected = Boolean(piSession && piSession.username);
+      const label = connected ? `@${piSession.username}` : '';
+
+      document.getElementById('piConnectBtnDesktop')?.classList.toggle('hidden', connected);
+      document.getElementById('piConnectedDesktop')?.classList.toggle('hidden', !connected);
+      document.getElementById('piConnectedDesktop')?.classList.toggle('flex', connected);
+      if (connected) document.getElementById('piUsernameDesktop').textContent = label;
+
+      document.getElementById('piConnectBtnMobile')?.classList.toggle('hidden', connected);
+      document.getElementById('piConnectedMobile')?.classList.toggle('hidden', !connected);
+      document.getElementById('piConnectedMobile')?.classList.toggle('flex', connected);
+      if (connected) document.getElementById('piUsernameMobile').textContent = label;
+
+      const detailBox = document.getElementById('detailPiStatusText');
+      if (detailBox) {
+        if (connected) {
+          detailBox.innerHTML = `
+            <span class="text-[#6b3fa0] font-bold">π Đã kết nối ví Pi: ${label}${piSession.demo ? ' (Demo)' : ''}</span>
+            <button type="button" onclick="disconnectPiWallet()" class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-600 text-[11px] font-semibold">Ngắt</button>
+          `;
+        } else {
+          detailBox.innerHTML = `
+            <span class="text-[#6b3fa0] font-semibold">π Ví Pi chưa kết nối (Tùy chọn)</span>
+            <button type="button" onclick="handlePiButtonClick()" class="px-2.5 py-1 rounded-lg bg-[#6b3fa0] text-white text-[11px] font-semibold hover:bg-[#583285] transition-colors">Kết nối ví Pi</button>
+          `;
+        }
+      }
+    }
+
+    async function handlePiButtonClick() {
+      try {
+        if (window.Pi && typeof window.Pi.authenticate === 'function') {
+          const auth = await window.Pi.authenticate(['username'], (payment) => {
+            console.log('Incomplete Pi payment:', payment);
+          });
+          if (auth?.user?.username) {
+            piSession = { username: auth.user.username, demo: false };
+            updatePiUI();
+            showToast(`Đã kết nối ví Pi @${auth.user.username}`);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Pi authenticate fallback to guide modal:', err);
+      }
+      openPiGuideModal();
+    }
+
+    function openPiGuideModal() {
+      const modal = document.getElementById('piGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePiGuideModal() {
+      const modal = document.getElementById('piGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function activatePiDemoMode() {
+      piSession = { username: 'minhtubio_demo', demo: true };
+      updatePiUI();
+      closePiGuideModal();
+      showToast('Đã bật chế độ mô phỏng ví Pi (@minhtubio_demo)');
+    }
+
+    function disconnectPiWallet() {
+      piSession = null;
+      updatePiUI();
+      showToast('Đã ngắt kết nối ví Pi');
+    }
+
+    // ==================== BATCHES LOADING & VERIFICATION ====================
+    async function loadBatchesData() {
+      const badge = document.getElementById('dataSourceBadge');
+      const text = document.getElementById('dataSourceText');
+      try {
+        const res = await fetch('./batches.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!Array.isArray(json) || json.length === 0) throw new Error('Empty JSON');
+        batchesData = json;
+        dataSource = 'file';
+        if (badge && text) {
+          badge.className = 'mb-4 px-4 py-2.5 rounded-2xl bg-leaf-light border border-forest/20 text-forest text-xs flex items-center justify-between gap-2';
+          text.textContent = `Đang đọc dữ liệu trực tiếp từ batches.json (${batchesData.length} lô).`;
+        }
+      } catch (err) {
+        batchesData = JSON.parse(JSON.stringify(DEFAULT_BATCHES));
+        dataSource = 'fallback';
+        if (badge && text) {
+          badge.className = 'mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2';
+          text.textContent = `Đang dùng dữ liệu lô mẫu nội bộ (${batchesData.length} lô). Khi deploy Netlify có thể kèm file batches.json.`;
+        }
+      }
+      renderAdminTable();
+      updateJsonOutput();
+    }
+
+    function fillSampleVerify(batchId, code = '') {
+      document.getElementById('verifyBatchInput').value = batchId;
+      document.getElementById('verifyCodeInput').value = code;
+      verifyBatch();
+    }
+
+    function getQrLink(batchId, code = '') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('batch', batchId);
+      if (code) {
+        url.searchParams.set('code', code);
+      } else {
+        url.searchParams.delete('code');
+      }
+      return url.toString();
+    }
+
+    function verifyBatch() {
+      const batchInput = (document.getElementById('verifyBatchInput').value || '').trim().toUpperCase();
+      const codeInput = (document.getElementById('verifyCodeInput').value || '').trim().toUpperCase();
+      const resultBox = document.getElementById('verifyResult');
+      resultBox.classList.remove('hidden');
+
+      if (!batchInput) {
+        resultBox.innerHTML = `
+          <div class="bg-white rounded-3xl p-5 border border-amber-300 text-amber-800 text-sm">
+            Vui lòng nhập <strong>Mã lô (Batch ID)</strong> để tra cứu.
+          </div>
+        `;
+        return;
+      }
+
+      const batch = batchesData.find((b) => String(b.batchId || '').toUpperCase() === batchInput);
+      if (!batch) {
+        resultBox.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border-2 border-red-200 shadow-sm text-center animate-fade-in">
+            <div class="text-3xl mb-2">⚠️</div>
+            <h3 class="text-lg font-extrabold text-red-700 mb-1">Cần kiểm tra lại — Không tìm thấy mã lô</h3>
+            <p class="text-sm text-gray-600 mb-4">Mã lô <code class="font-mono font-bold">${batchInput}</code> chưa có trong danh sách đã công bố. Vui lòng liên hệ Zalo <strong>0911 602 345</strong> để đối chiếu trực tiếp.</p>
+            <a href="https://zalo.me/0911602345" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-xl bg-forest text-white text-xs font-bold">Liên hệ Zalo xác minh</a>
+          </div>
+        `;
+        return;
+      }
+
+      const codes = Array.isArray(batch.codes) ? batch.codes.map((c) => String(c).toUpperCase()) : [];
+      const codeMatched = !codeInput || codes.length === 0 || codes.includes(codeInput);
+      const isValidStatus = batch.status === 'valid';
+      const isOk = isValidStatus && codeMatched;
+
+      const statusLabel =
+        batch.status === 'recalled'
+          ? 'Thu hồi / Ngưng lưu hành'
+          : batch.status === 'review'
+            ? 'Đang kiểm tra lại'
+            : codeMatched
+              ? 'Hợp lệ — Đã xác thực'
+              : 'Mã chai chưa khớp danh sách lô';
+
+      const qrUrl = getQrLink(batch.batchId, codeInput || (codes[0] || ''));
+      const test = batch.internalTest || {};
+      const testUnit = test.unit || 'Cơ sở SX và ứng dụng CNSH Minh Tú';
+      const testMethod = test.method || 'Kiểm nghiệm nội bộ cơ sở (GC/MS)';
+      const testDate = test.testDate || '-';
+      const testResult = test.result || (isOk ? 'Đạt chuẩn nội bộ' : 'Cần kiểm tra lại');
+      const testNotes = test.notes || 'Đối chiếu theo hồ sơ lưu nội bộ của cơ sở.';
+
+      resultBox.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${isOk ? 'border-forest/30' : 'border-amber-300'} shadow-md animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100 mb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${isOk ? 'bg-leaf-light text-forest' : 'bg-amber-100 text-amber-800'}">${statusLabel}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1.5">${batch.productName}</h3>
+            </div>
+            <button onclick="copyTextFallback('${qrUrl}', 'Đã copy link QR')" class="px-3.5 py-2 rounded-xl bg-leaf-light hover:bg-emerald-100 text-forest text-xs font-bold transition-colors">
+              Copy link QR
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm mb-4">
+            <div class="p-3 rounded-2xl bg-cream">
+              <div class="text-[11px] text-gray-400">Mã lô (Batch ID)</div>
+              <div class="font-mono font-bold text-gray-900">${batch.batchId}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-cream">
+              <div class="text-[11px] text-gray-400">Mã chai đối chiếu</div>
+              <div class="font-mono font-bold text-gray-900">${codeInput || (codes[0] || 'Không nhập')}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-cream">
+              <div class="text-[11px] text-gray-400">Mùi hương / Dung tích</div>
+              <div class="font-semibold text-gray-800">${batch.scent || '-'} · ${batch.volume || '-'}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-cream">
+              <div class="text-[11px] text-gray-400">NSX — HSD</div>
+              <div class="font-semibold text-gray-800">${batch.mfgDate || '-'} → ${batch.expDate || '-'}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-cream sm:col-span-2">
+              <div class="text-[11px] text-gray-400">Cơ sở sản xuất</div>
+              <div class="font-semibold text-gray-800">${batch.facility || 'Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi'}</div>
+            </div>
+            ${batch.notes ? `
+            <div class="p-3 rounded-2xl bg-cream sm:col-span-2">
+              <div class="text-[11px] text-gray-400">Thành phần / Nguồn gốc / Ghi chú</div>
+              <div class="font-medium text-gray-700">${batch.notes}</div>
+            </div>` : ''}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-leaf-light/60 border border-forest/15 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h4 class="text-xs sm:text-sm font-extrabold text-forest">Thông tin kiểm nghiệm cơ sở · Kiểm nghiệm nội bộ cơ sở (GC/MS)</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-forest text-[11px] font-bold border border-forest/15">${testResult}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-700">
+              <div><span class="text-gray-500">Đơn vị thực hiện:</span> <strong>${testUnit}</strong></div>
+              <div><span class="text-gray-500">Ngày kiểm nghiệm:</span> <strong>${testDate}</strong></div>
+              <div class="sm:col-span-2"><span class="text-gray-500">Chỉ tiêu / phương pháp:</span> ${testMethod}</div>
+              <div class="sm:col-span-2"><span class="text-gray-500">Ghi chú kiểm nghiệm:</span> ${testNotes}</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-leaf-light/70 border border-forest/10 text-[11px] sm:text-xs text-gray-700">
+            <strong>Lưu ý an toàn:</strong> Đọc kỹ hướng dẫn pha loãng ở tab <strong>An toàn &amp; HDSD</strong>. Sản phẩm không thay thế thuốc điều trị.
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN BATCH MANAGER ====================
+    function resetAdminForm() {
+      document.getElementById('adminForm').reset();
+      document.getElementById('adminFormTitle').textContent = 'Thêm mới / Chỉnh sửa lô hàng';
+    }
+
+    function handleAdminSubmit(event) {
+      event.preventDefault();
+      const codesRaw = document.getElementById('fCodes').value;
+      const codes = codesRaw ? codesRaw.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean) : [];
+      const testDate = document.getElementById('fTestDate').value;
+      const testResult = document.getElementById('fTestResult').value.trim() || 'Đạt chuẩn nội bộ';
+      const testCriteria = document.getElementById('fTestCriteria').value.trim() || 'Kiểm nghiệm nội bộ cơ sở (GC/MS)';
+      const notes = document.getElementById('fNotes').value.trim();
+
+      const record = {
+        batchId: document.getElementById('fBatchId').value.trim().toUpperCase(),
+        productName: document.getElementById('fProductName').value.trim(),
+        scent: document.getElementById('fScent').value.trim(),
+        volume: document.getElementById('fVolume').value.trim(),
+        mfgDate: document.getElementById('fMfgDate').value,
+        expDate: document.getElementById('fExpDate').value,
+        status: document.getElementById('fStatus').value,
+        codes,
+        facility: 'Cơ sở SX và ứng dụng CNSH Minh Tú - Tổ 1 phường Nghĩa Lộ, tỉnh Quảng Ngãi',
+        internalTest: {
+          unit: 'Cơ sở SX và ứng dụng CNSH Minh Tú',
+          method: testCriteria,
+          testDate: testDate || '-',
+          result: testResult,
+          notes: notes || 'Đối chiếu theo hồ sơ lưu nội bộ của cơ sở.'
+        },
+        notes
+      };
+
+      const existingIdx = batchesData.findIndex((b) => String(b.batchId).toUpperCase() === record.batchId);
+      if (existingIdx >= 0) {
+        batchesData[existingIdx] = record;
+        showToast(`Đã cập nhật lô ${record.batchId}`);
+      } else {
+        batchesData.unshift(record);
+        showToast(`Đã thêm lô ${record.batchId}`);
+      }
+
+      renderAdminTable();
+      updateJsonOutput();
+      resetAdminForm();
+    }
+
+    function editBatch(batchId) {
+      const b = batchesData.find((item) => item.batchId === batchId);
+      if (!b) return;
+      document.getElementById('adminFormTitle').textContent = `Đang sửa lô: ${b.batchId}`;
+      document.getElementById('fBatchId').value = b.batchId || '';
+      document.getElementById('fProductName').value = b.productName || '';
+      document.getElementById('fScent').value = b.scent || '';
+      document.getElementById('fVolume').value = b.volume || '';
+      document.getElementById('fMfgDate').value = b.mfgDate || '';
+      document.getElementById('fExpDate').value = b.expDate || '';
+      document.getElementById('fStatus').value = b.status || 'valid';
+      document.getElementById('fCodes').value = (b.codes || []).join(', ');
+      const test = b.internalTest || {};
+      document.getElementById('fTestDate').value = test.testDate && test.testDate !== '-' ? test.testDate : '';
+      document.getElementById('fTestResult').value = test.result || '';
+      document.getElementById('fTestCriteria').value = test.method || '';
+      document.getElementById('fNotes').value = b.notes || '';
+      document.getElementById('adminForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function deleteBatch(batchId) {
+      batchesData = batchesData.filter((item) => item.batchId !== batchId);
+      renderAdminTable();
+      updateJsonOutput();
+      showToast(`Đã xóa lô ${batchId}`);
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminBatchTable');
+      const countEl = document.getElementById('batchCount');
+      if (!tbody || !countEl) return;
+      countEl.textContent = String(batchesData.length);
+
+      tbody.innerHTML = batchesData
+        .map((b) => {
+          const qrLink = getQrLink(b.batchId, (b.codes && b.codes[0]) || '');
+          const badge =
+            b.status === 'recalled'
+              ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-semibold">Thu hồi</span>'
+              : b.status === 'review'
+                ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Kiểm tra</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-leaf-light text-forest text-xs font-semibold">Hợp lệ</span>';
+          return `
+            <tr>
+              <td class="py-2.5 px-3 font-mono font-bold text-gray-900">${b.batchId}</td>
+              <td class="py-2.5 px-3 text-gray-700">${b.productName}</td>
+              <td class="py-2.5 px-3 text-gray-600 whitespace-nowrap">${b.expDate || '-'}</td>
+              <td class="py-2.5 px-3">${badge}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1.5">
+                <button onclick="copyTextFallback('${qrLink}', 'Đã copy link QR ${b.batchId}')" class="px-2.5 py-1 rounded-lg bg-leaf-light text-forest text-xs font-semibold">Copy QR</button>
+                <button onclick="editBatch('${b.batchId}')" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold">Sửa</button>
+                <button onclick="deleteBatch('${b.batchId}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold">Xóa</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateJsonOutput() {
+      const pre = document.getElementById('jsonOutput');
+      if (pre) pre.textContent = JSON.stringify(batchesData, null, 2);
+    }
+
+    function copyJsonOutput() {
+      copyTextFallback(JSON.stringify(batchesData, null, 2), 'Đã sao chép JSON lô hàng');
+    }
+
+    function downloadBatchesJson() {
+      const blob = new Blob([JSON.stringify(batchesData, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'batches.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file batches.json');
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initPiSdkSafe();
+      updatePiUI();
+      setCategory('all');
+      await loadBatchesData();
+
+      const params = new URLSearchParams(window.location.search);
+      const batchParam = params.get('batch');
+      const codeParam = params.get('code') || '';
+      if (batchParam) {
+        switchTab('verify');
+        fillSampleVerify(batchParam, codeParam);
+      } else {
+        switchTab('home');
+      }
+    });
+  </script>
+</body>
+</html>
